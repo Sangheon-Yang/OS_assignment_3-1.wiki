@@ -198,7 +198,7 @@ xv6 코드에서 수정한 부분
 
 >>> - 프로세스가 생성될때마다 항상 allocproc() 함수를 통해 생성이 되기 때문에 이 함수 안에서 프로세스의 정보를 추가해주는 것이 좋은 방법이라 판단하였다.
 
->>> - ``` c
+``` c
 static struct proc*
 allocproc(void)
 {
@@ -257,7 +257,7 @@ found:
 
 >>> - exit() 함수에선 종료되는 프로세스의 정보를 읽어 프로세스의 숫자 정보를 담고있는 전역변수의 값을 업데이트 해주는 코드를 추가하였다.
 
->>> - ```c
+```c
 void
 exit(void)
 {
@@ -321,7 +321,7 @@ exit(void)
 
 >>> - 또한 MLFQ 가 100 tick 이 실행이 되면, 모든 MLFQ프로세스들의 level을 0으로 만들어준다.(priority boosting)
 
->>> - ``` c
+``` c
 void
 scheduler(void)
 {  
@@ -475,7 +475,7 @@ scheduler(void)
 
 >>> - 초반부에는 SLEEPING 상태의 프로세스를 신경쓰지 않고 프로세스들의 보폭을 계산 하였는데 test프로그램을 돌려본 결과 오차의 비율이 큰것같아서 scheduler 함수안에서 다음 차례에 실행시킬 프로세스를 선택할때 상태가 SLEEPING 인 프로세스는 비교를 하지 않는 방식으로 바꿨고, SLEEPING 상태였다가 wakeup 하게된 프로세스에게는 maxPass값을 부여해준다.
 
->>> - ``` c
+``` c
 static void
 wakeup1(void *chan)
 {
@@ -501,7 +501,7 @@ wakeup1(void *chan)
 
 >>> - 만약 (proc 이 원하는 고정비율 + 이미 고정할당된 비율 > 20)일 경우 고정비율 할당이 물가능하므로 proc의 상태를 바꾸지 않고 -1 을 반환한다.
 
->>> - ``` c
+``` c
 int
 sys_cpu_share(int percent)
 { // cpu_share system call
@@ -534,7 +534,7 @@ sys_cpu_share(int percent)
 
 >>> - 이 시스템콜이 호출되면 일단 호출한 프로세스의 runPlace를 MFLQ로 바꿔주고, 프로세스의 큐레벨을 0으로 만들어주고  MLFQ와 관련된 전역변수들을 업데이트 해주고 프로세스 구조체안에있는 MLFQ와 관련된 변수들을 업데이트 해준다. 성공하면 0을 반환하고 실패할시 -1을 반환한다.
 
->>> - ``` c
+``` c
 int
 sys_run_MLFQ(void)
 {//MLFQ system call
@@ -570,7 +570,7 @@ sys_run_MLFQ(void)
 
 >>> - 이시스템콜을 호출한 프로세스의 MFLQ레벨을 반환한다.
 
->>> - ``` c
+``` c
 int
 sys_getlev(void)
 {
